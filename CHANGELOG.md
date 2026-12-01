@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.0
+
+* Require Flutter >=3.47.0 / Dart >=3.13.0 and migrate to `package:material_ui`
+* Update theme data classes (`TabBarThemeData`, `DialogThemeData`, `BottomAppBarThemeData`)
+* Replace deprecated `MaterialState*`, `Color.withOpacity`, `Color.red/green/blue/value`, and `ColorScheme.background` APIs
+
 ## 1.1.0
 
 * Fix compilation with Flutter 3.13.0

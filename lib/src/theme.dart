@@ -1,7 +1,7 @@
 import 'package:adwaita/src/utils/colors.dart';
 
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show SystemUiOverlayStyle;
+import 'package:material_ui/material_ui.dart';
 
 /// Generate Adwaita light and dark theme.
 class AdwaitaThemeData {
@@ -31,7 +31,7 @@ class AdwaitaThemeData {
   static ShapeBorder getDialogShape([Color color = Colors.white]) =>
       RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(6),
-        side: BorderSide(color: color.withOpacity(0.2)),
+        side: BorderSide(color: color.withValues(alpha: 0.2)),
       );
 
   static TextTheme getTextTheme([Brightness brightness = Brightness.light]) {
@@ -67,10 +67,7 @@ class AdwaitaThemeData {
         color: color,
         fontWeight: FontWeight.w600,
       ),
-      bodyLarge: TextStyle(
-        fontSize: 15,
-        color: color,
-      ),
+      bodyLarge: TextStyle(fontSize: 15, color: color),
       bodySmall: TextStyle(
         fontSize: 13,
         color: color,
@@ -81,128 +78,118 @@ class AdwaitaThemeData {
 
   /// A default light theme.
   static ThemeData light({String? fontFamily}) => ThemeData(
-        fontFamily: fontFamily,
-        tabBarTheme: TabBarThemeData(labelColor: _lightColorScheme.onSurface),
-        brightness: Brightness.light,
-        splashFactory: NoSplash.splashFactory,
-        primaryColor: _lightColorScheme.primary,
-        canvasColor: _lightColorScheme.background,
-        scaffoldBackgroundColor: _lightColorScheme.background,
-        cardColor: _lightColorScheme.surface,
-        dividerTheme: DividerThemeData(
-          color: _lightColorScheme.onSurface.withOpacity(0.12),
-        ),
-        dialogBackgroundColor: _lightColorScheme.background,
-        dialogTheme: DialogThemeData(
-          backgroundColor: _lightColorScheme.background,
-          shape: getDialogShape(Colors.black),
-        ),
-        textTheme: getTextTheme(),
-        indicatorColor: _lightColorScheme.secondary,
-        applyElevationOverlayColor: false,
-        buttonTheme: _buttonThemeData,
-        elevatedButtonTheme: _getElevatedButtonThemeData(Brightness.light),
-        outlinedButtonTheme: _outlinedButtonThemeData,
-        textButtonTheme: _textButtonThemeData,
-        switchTheme: _switchStyleLight,
-        checkboxTheme: _checkStyleLight,
-        radioTheme: _radioStyleLight,
-        appBarTheme: _appBarLightTheme,
-        floatingActionButtonTheme: const FloatingActionButtonThemeData(
-          backgroundColor: AdwaitaColors.blueAccent,
-        ),
-        bottomNavigationBarTheme: BottomNavigationBarThemeData(
-          selectedItemColor: _lightColorScheme.primary,
-          unselectedItemColor: AdwaitaColors.dark3,
-        ),
-        inputDecorationTheme: InputDecorationTheme(
-          filled: true,
-          fillColor: AdwaitaColors.button,
-          enabledBorder: const OutlineInputBorder(
-            borderRadius: BorderRadius.all(Radius.circular(8)),
-            borderSide: BorderSide(color: Colors.transparent),
-          ),
-          focusedBorder: const OutlineInputBorder(
-            borderRadius: BorderRadius.all(
-              Radius.circular(8),
-            ),
-            borderSide: BorderSide(
-              color: AdwaitaColors.blueAccent,
-            ),
-          ),
-        ),
-        bottomAppBarTheme: BottomAppBarThemeData(color: _lightColorScheme.surface),
-        colorScheme: _lightColorScheme
-            .copyWith(
-              background: _lightColorScheme.background,
-            )
-            .copyWith(error: _lightColorScheme.error),
-      );
+    fontFamily: fontFamily,
+    tabBarTheme: TabBarThemeData(
+      labelColor: _lightColorScheme.onSurface,
+      indicatorColor: _lightColorScheme.secondary,
+    ),
+    brightness: Brightness.light,
+    splashFactory: NoSplash.splashFactory,
+    primaryColor: _lightColorScheme.primary,
+    canvasColor: AdwaitaColors.backgroundColor,
+    scaffoldBackgroundColor: AdwaitaColors.backgroundColor,
+    cardColor: _lightColorScheme.surface,
+    dividerTheme: DividerThemeData(
+      color: _lightColorScheme.onSurface.withValues(alpha: 0.12),
+    ),
+    dialogTheme: DialogThemeData(
+      backgroundColor: AdwaitaColors.backgroundColor,
+      shape: getDialogShape(Colors.black),
+    ),
+    textTheme: getTextTheme(),
+    applyElevationOverlayColor: false,
+    buttonTheme: _buttonThemeData,
+    elevatedButtonTheme: _getElevatedButtonThemeData(Brightness.light),
+    outlinedButtonTheme: _outlinedButtonThemeData,
+    textButtonTheme: _textButtonThemeData,
+    switchTheme: _switchStyleLight,
+    checkboxTheme: _checkStyleLight,
+    radioTheme: _radioStyleLight,
+    appBarTheme: _appBarLightTheme,
+    floatingActionButtonTheme: const FloatingActionButtonThemeData(
+      backgroundColor: AdwaitaColors.blueAccent,
+    ),
+    bottomNavigationBarTheme: BottomNavigationBarThemeData(
+      selectedItemColor: _lightColorScheme.primary,
+      unselectedItemColor: AdwaitaColors.dark3,
+    ),
+    inputDecorationTheme: InputDecorationTheme(
+      filled: true,
+      fillColor: AdwaitaColors.button,
+      enabledBorder: const OutlineInputBorder(
+        borderRadius: BorderRadius.all(Radius.circular(8)),
+        borderSide: BorderSide(color: Colors.transparent),
+      ),
+      focusedBorder: const OutlineInputBorder(
+        borderRadius: BorderRadius.all(Radius.circular(8)),
+        borderSide: BorderSide(color: AdwaitaColors.blueAccent),
+      ),
+    ),
+    bottomAppBarTheme: BottomAppBarThemeData(color: _lightColorScheme.surface),
+    colorScheme: _lightColorScheme.copyWith(error: _lightColorScheme.error),
+  );
 
   /// A default dark theme.
   static ThemeData dark({String? fontFamily}) => ThemeData(
-        fontFamily: fontFamily,
-        tabBarTheme: TabBarThemeData(labelColor: _darkColorScheme.onBackground),
-        brightness: Brightness.dark,
-        splashFactory: NoSplash.splashFactory,
-        primaryColor: _darkColorScheme.primary,
-        canvasColor: _darkColorScheme.background,
-        scaffoldBackgroundColor: _darkColorScheme.background,
-        cardColor: _darkColorScheme.surface,
-        dividerTheme: DividerThemeData(
-          color: _darkColorScheme.onSurface.withOpacity(0.12),
-        ),
-        dialogBackgroundColor: _darkColorScheme.background,
-        dialogTheme: DialogThemeData(
-          backgroundColor: _darkColorScheme.background,
-          shape: getDialogShape(),
-        ),
-        textTheme: getTextTheme(Brightness.dark),
-        indicatorColor: _darkColorScheme.secondary,
-        applyElevationOverlayColor: true,
-        buttonTheme: _buttonThemeData,
-        textButtonTheme: _darkTextButtonThemeData,
-        elevatedButtonTheme: _getElevatedButtonThemeData(Brightness.dark),
-        outlinedButtonTheme: _darkOutlinedButtonThemeData,
-        switchTheme: _switchStyleDark,
-        checkboxTheme: _checkStyleDark,
-        radioTheme: _radioStyleDark,
-        primaryColorDark: AdwaitaColors.blueAccent,
-        appBarTheme: _appBarDarkTheme,
-        floatingActionButtonTheme: const FloatingActionButtonThemeData(
-          backgroundColor: AdwaitaColors.blueAccent,
-        ),
-        bottomNavigationBarTheme: BottomNavigationBarThemeData(
-          selectedItemColor: _darkColorScheme.primary,
-          unselectedItemColor: AdwaitaColors.warmGrey.shade300,
-        ),
-        inputDecorationTheme: InputDecorationTheme(
-          filled: true,
-          fillColor: AdwaitaColors.darkButton,
-          enabledBorder: const OutlineInputBorder(
-            borderRadius: BorderRadius.all(Radius.circular(8)),
-            borderSide: BorderSide(color: Colors.transparent),
-          ),
-          focusedBorder: const OutlineInputBorder(
-            borderRadius: BorderRadius.all(
-              Radius.circular(8),
-            ),
-            borderSide: BorderSide(color: AdwaitaColors.blueAccent),
-          ),
-        ),
-        bottomAppBarTheme: BottomAppBarThemeData(color: _darkColorScheme.surface),
-        colorScheme: _darkColorScheme
-            .copyWith(background: _darkColorScheme.background)
-            .copyWith(error: _darkColorScheme.error),
-      );
+    fontFamily: fontFamily,
+    tabBarTheme: TabBarThemeData(
+      labelColor: _darkColorScheme.onSurface,
+      indicatorColor: _darkColorScheme.secondary,
+    ),
+    brightness: Brightness.dark,
+    splashFactory: NoSplash.splashFactory,
+    primaryColor: _darkColorScheme.primary,
+    canvasColor: AdwaitaColors.darkBackgroundColor,
+    scaffoldBackgroundColor: AdwaitaColors.darkBackgroundColor,
+    cardColor: _darkColorScheme.surface,
+    dividerTheme: DividerThemeData(
+      color: _darkColorScheme.onSurface.withValues(alpha: 0.12),
+    ),
+    dialogTheme: DialogThemeData(
+      backgroundColor: AdwaitaColors.darkBackgroundColor,
+      shape: getDialogShape(),
+    ),
+    textTheme: getTextTheme(Brightness.dark),
+    applyElevationOverlayColor: true,
+    buttonTheme: _buttonThemeData,
+    textButtonTheme: _darkTextButtonThemeData,
+    elevatedButtonTheme: _getElevatedButtonThemeData(Brightness.dark),
+    outlinedButtonTheme: _darkOutlinedButtonThemeData,
+    switchTheme: _switchStyleDark,
+    checkboxTheme: _checkStyleDark,
+    radioTheme: _radioStyleDark,
+    primaryColorDark: AdwaitaColors.blueAccent,
+    appBarTheme: _appBarDarkTheme,
+    floatingActionButtonTheme: const FloatingActionButtonThemeData(
+      backgroundColor: AdwaitaColors.blueAccent,
+    ),
+    bottomNavigationBarTheme: BottomNavigationBarThemeData(
+      selectedItemColor: _darkColorScheme.primary,
+      unselectedItemColor: AdwaitaColors.warmGrey.shade300,
+    ),
+    inputDecorationTheme: InputDecorationTheme(
+      filled: true,
+      fillColor: AdwaitaColors.darkButton,
+      enabledBorder: const OutlineInputBorder(
+        borderRadius: BorderRadius.all(Radius.circular(8)),
+        borderSide: BorderSide(color: Colors.transparent),
+      ),
+      focusedBorder: const OutlineInputBorder(
+        borderRadius: BorderRadius.all(Radius.circular(8)),
+        borderSide: BorderSide(color: AdwaitaColors.blueAccent),
+      ),
+    ),
+    bottomAppBarTheme: BottomAppBarThemeData(color: _darkColorScheme.surface),
+    colorScheme: _darkColorScheme.copyWith(error: _darkColorScheme.error),
+  );
 
   // Special casing some widgets to get the desired Adwaita look
   // Buttons
 
   static final _commonButtonStyle = ButtonStyle(
     visualDensity: VisualDensity.standard,
-    backgroundColor: MaterialStateProperty.resolveWith<Color?>((states) {
-      if (states.contains(MaterialState.pressed)) {
+    backgroundColor: WidgetStateProperty.resolveWith<Color?>((states) {
+      if (states.contains(WidgetState.pressed)) {
         return AdwaitaColors.light4;
       }
       return AdwaitaColors.light2; // Use the component's default.
@@ -211,8 +198,8 @@ class AdwaitaThemeData {
 
   static final _darkCommonButtonStyle = ButtonStyle(
     visualDensity: VisualDensity.standard,
-    backgroundColor: MaterialStateProperty.resolveWith<Color?>((states) {
-      if (states.contains(MaterialState.pressed)) {
+    backgroundColor: WidgetStateProperty.resolveWith<Color?>((states) {
+      if (states.contains(WidgetState.pressed)) {
         return AdwaitaColors.dark5;
       }
       return AdwaitaColors.dark2; // Use the component's default.
@@ -220,9 +207,7 @@ class AdwaitaThemeData {
   );
 
   static final _buttonThemeData = ButtonThemeData(
-    shape: RoundedRectangleBorder(
-      borderRadius: BorderRadius.circular(4),
-    ),
+    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(4)),
   );
 
   static final _outlinedButtonThemeData = OutlinedButtonThemeData(
@@ -241,7 +226,7 @@ class AdwaitaThemeData {
       visualDensity: _commonButtonStyle.visualDensity,
       shape: RoundedRectangleBorder(
         borderRadius: const BorderRadius.all(Radius.circular(20)),
-        side: BorderSide(color: Colors.black.withOpacity(0.75)),
+        side: BorderSide(color: Colors.black.withValues(alpha: 0.75)),
       ),
     ),
   );
@@ -279,12 +264,12 @@ class AdwaitaThemeData {
     return ElevatedButtonThemeData(style: _darkCommonButtonStyle);
   }
 
-// Switches
-  static Color _getSwitchThumbColorDark(Set<MaterialState> states) {
-    if (states.contains(MaterialState.disabled)) {
+  // Switches
+  static Color _getSwitchThumbColorDark(Set<WidgetState> states) {
+    if (states.contains(WidgetState.disabled)) {
       return AdwaitaColors.dark2;
     } else {
-      if (states.contains(MaterialState.selected)) {
+      if (states.contains(WidgetState.selected)) {
         return AdwaitaColors.blueAccent;
       } else {
         return AdwaitaColors.warmGrey;
@@ -292,11 +277,11 @@ class AdwaitaThemeData {
     }
   }
 
-  static Color _getSwitchTrackColorDark(Set<MaterialState> states) {
-    if (states.contains(MaterialState.disabled)) {
+  static Color _getSwitchTrackColorDark(Set<WidgetState> states) {
+    if (states.contains(WidgetState.disabled)) {
       return AdwaitaColors.dark2.withAlpha(120);
     } else {
-      if (states.contains(MaterialState.selected)) {
+      if (states.contains(WidgetState.selected)) {
         return AdwaitaColors.blueAccent.withAlpha(160);
       } else {
         return AdwaitaColors.warmGrey.withAlpha(80);
@@ -305,15 +290,15 @@ class AdwaitaThemeData {
   }
 
   static final _switchStyleDark = SwitchThemeData(
-    thumbColor: MaterialStateProperty.resolveWith(_getSwitchThumbColorDark),
-    trackColor: MaterialStateProperty.resolveWith(_getSwitchTrackColorDark),
+    thumbColor: WidgetStateProperty.resolveWith(_getSwitchThumbColorDark),
+    trackColor: WidgetStateProperty.resolveWith(_getSwitchTrackColorDark),
   );
 
-  static Color _getSwitchThumbColorLight(Set<MaterialState> states) {
-    if (states.contains(MaterialState.disabled)) {
+  static Color _getSwitchThumbColorLight(Set<WidgetState> states) {
+    if (states.contains(WidgetState.disabled)) {
       return AdwaitaColors.warmGrey.shade200;
     } else {
-      if (states.contains(MaterialState.selected)) {
+      if (states.contains(WidgetState.selected)) {
         return AdwaitaColors.blueAccent;
       } else {
         return Colors.white;
@@ -321,11 +306,11 @@ class AdwaitaThemeData {
     }
   }
 
-  static Color _getSwitchTrackColorLight(Set<MaterialState> states) {
-    if (states.contains(MaterialState.disabled)) {
+  static Color _getSwitchTrackColorLight(Set<WidgetState> states) {
+    if (states.contains(WidgetState.disabled)) {
       return AdwaitaColors.warmGrey.shade200;
     } else {
-      if (states.contains(MaterialState.selected)) {
+      if (states.contains(WidgetState.selected)) {
         return AdwaitaColors.blueAccent.withAlpha(180);
       } else {
         return AdwaitaColors.warmGrey.shade300;
@@ -334,39 +319,37 @@ class AdwaitaThemeData {
   }
 
   static final _switchStyleLight = SwitchThemeData(
-    thumbColor: MaterialStateProperty.resolveWith(_getSwitchThumbColorLight),
-    trackColor: MaterialStateProperty.resolveWith(_getSwitchTrackColorLight),
+    thumbColor: WidgetStateProperty.resolveWith(_getSwitchThumbColorLight),
+    trackColor: WidgetStateProperty.resolveWith(_getSwitchTrackColorLight),
   );
 
-// Checks
-  static Color _getCheckFillColorDark(Set<MaterialState> states) {
-    if (!states.contains(MaterialState.disabled)) {
-      if (states.contains(MaterialState.selected)) {
+  // Checks
+  static Color _getCheckFillColorDark(Set<WidgetState> states) {
+    if (!states.contains(WidgetState.disabled)) {
+      if (states.contains(WidgetState.selected)) {
         return AdwaitaColors.blueAccent;
       }
       return AdwaitaColors.warmGrey.shade400;
     }
-    return AdwaitaColors.warmGrey.withOpacity(0.4);
+    return AdwaitaColors.warmGrey.withValues(alpha: 0.4);
   }
 
-  static Color _getCheckColorDark(Set<MaterialState> states) {
-    if (!states.contains(MaterialState.disabled)) {
+  static Color _getCheckColorDark(Set<WidgetState> states) {
+    if (!states.contains(WidgetState.disabled)) {
       return Colors.white;
     }
     return AdwaitaColors.warmGrey;
   }
 
   static final _checkStyleDark = CheckboxThemeData(
-    shape: RoundedRectangleBorder(
-      borderRadius: BorderRadius.circular(2),
-    ),
-    fillColor: MaterialStateProperty.resolveWith(_getCheckFillColorDark),
-    checkColor: MaterialStateProperty.resolveWith(_getCheckColorDark),
+    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(2)),
+    fillColor: WidgetStateProperty.resolveWith(_getCheckFillColorDark),
+    checkColor: WidgetStateProperty.resolveWith(_getCheckColorDark),
   );
 
-  static Color _getCheckFillColorLight(Set<MaterialState> states) {
-    if (!states.contains(MaterialState.disabled)) {
-      if (states.contains(MaterialState.selected)) {
+  static Color _getCheckFillColorLight(Set<WidgetState> states) {
+    if (!states.contains(WidgetState.disabled)) {
+      if (states.contains(WidgetState.selected)) {
         return AdwaitaColors.blueAccent;
       }
       return AdwaitaColors.warmGrey;
@@ -374,28 +357,26 @@ class AdwaitaThemeData {
     return AdwaitaColors.warmGrey.shade300;
   }
 
-  static Color _getCheckColorLight(Set<MaterialState> states) {
-    if (!states.contains(MaterialState.disabled)) {
+  static Color _getCheckColorLight(Set<WidgetState> states) {
+    if (!states.contains(WidgetState.disabled)) {
       return Colors.white;
     }
     return AdwaitaColors.warmGrey;
   }
 
   static final _checkStyleLight = CheckboxThemeData(
-    shape: RoundedRectangleBorder(
-      borderRadius: BorderRadius.circular(2),
-    ),
-    fillColor: MaterialStateProperty.resolveWith(_getCheckFillColorLight),
-    checkColor: MaterialStateProperty.resolveWith(_getCheckColorLight),
+    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(2)),
+    fillColor: WidgetStateProperty.resolveWith(_getCheckFillColorLight),
+    checkColor: WidgetStateProperty.resolveWith(_getCheckColorLight),
   );
 
-// Radios
+  // Radios
   static final _radioStyleDark = RadioThemeData(
-    fillColor: MaterialStateProperty.resolveWith(_getCheckFillColorDark),
+    fillColor: WidgetStateProperty.resolveWith(_getCheckFillColorDark),
   );
 
   static final _radioStyleLight = RadioThemeData(
-    fillColor: MaterialStateProperty.resolveWith(_getCheckFillColorLight),
+    fillColor: WidgetStateProperty.resolveWith(_getCheckFillColorLight),
   );
 
   static final _appBarLightTheme = AppBarTheme(

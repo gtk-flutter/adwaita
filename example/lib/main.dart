@@ -1,11 +1,11 @@
 import 'package:adwaita/adwaita.dart';
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() => runApp(MyApp());
 
 class MyApp extends StatelessWidget {
-  MyApp({Key? key}) : super(key: key);
+  MyApp({super.key});
 
   final ValueNotifier<ThemeMode> themeNotifier = ValueNotifier(ThemeMode.light);
 
@@ -27,7 +27,7 @@ class MyApp extends StatelessWidget {
 }
 
 class MyHomePage extends StatefulWidget {
-  const MyHomePage({required this.themeNotifier, Key? key}) : super(key: key);
+  const MyHomePage({required this.themeNotifier, super.key});
 
   final ValueNotifier<ThemeMode> themeNotifier;
 
@@ -45,14 +45,14 @@ class _MyHomePageState extends State<MyHomePage> {
           SizedBox(
             height: 30,
             child: CupertinoSwitch(
-              activeColor: AdwaitaColors.blue3,
-              trackColor: AdwaitaColors.warmGrey,
+              activeTrackColor: AdwaitaColors.blue3,
+              inactiveTrackColor: AdwaitaColors.warmGrey,
               value: widget.themeNotifier.value != ThemeMode.light,
               onChanged: (value) {
                 widget.themeNotifier.value =
                     widget.themeNotifier.value == ThemeMode.light
-                        ? ThemeMode.dark
-                        : ThemeMode.light;
+                    ? ThemeMode.dark
+                    : ThemeMode.light;
               },
             ),
           ),
@@ -69,20 +69,25 @@ class _MyHomePageState extends State<MyHomePage> {
                     const ListTile(
                       leading: Icon(Icons.album),
                       title: Text('The Enchanted Nightingale'),
-                      subtitle:
-                          Text('Music by Julie Gable. Lyrics by Sidney Stein.'),
+                      subtitle: Text(
+                        'Music by Julie Gable. Lyrics by Sidney Stein.',
+                      ),
                     ),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.end,
                       children: <Widget>[
                         TextButton(
                           child: const Text('BUY TICKETS'),
-                          onPressed: () {/* ... */},
+                          onPressed: () {
+                            /* ... */
+                          },
                         ),
                         const SizedBox(width: 8),
                         TextButton(
                           child: const Text('LISTEN'),
-                          onPressed: () {/* ... */},
+                          onPressed: () {
+                            /* ... */
+                          },
                         ),
                         const SizedBox(width: 8),
                       ],
@@ -98,67 +103,78 @@ class _MyHomePageState extends State<MyHomePage> {
                 width: 300,
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
-                          'Title 1',
-                          style: Theme.of(context).textTheme.displayLarge,
-                        ),
-                        Text(
-                          'Heading',
-                          style: Theme.of(context).textTheme.headlineSmall,
-                        ),
-                      ],
-                    ),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
-                          'Title 2',
-                          style: Theme.of(context).textTheme.displayMedium,
-                        ),
-                        Text(
-                          'Body',
-                          style: Theme.of(context).textTheme.bodyLarge,
-                        ),
-                      ],
-                    ),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
-                          'Title 3',
-                          style: Theme.of(context).textTheme.displaySmall,
-                        ),
-                        Text(
-                          'Caption Heading',
-                          style: Theme.of(context).textTheme.titleLarge,
-                        ),
-                      ],
-                    ),
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Text(
-                          'Title 4',
-                          style: Theme.of(context).textTheme.headlineMedium,
-                        ),
-                        Text(
-                          'Caption',
-                          style: Theme.of(context).textTheme.bodySmall,
-                        ),
-                      ],
-                    ),
-                  ]
-                      .map(
-                        (e) => Padding(
-                          padding: const EdgeInsets.all(12),
-                          child: e,
-                        ),
-                      )
-                      .toList(),
+                  children:
+                      [
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Text(
+                                  'Title 1',
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .displayLarge,
+                                ),
+                                Text(
+                                  'Heading',
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .headlineSmall,
+                                ),
+                              ],
+                            ),
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Text(
+                                  'Title 2',
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .displayMedium,
+                                ),
+                                Text(
+                                  'Body',
+                                  style: Theme.of(context).textTheme.bodyLarge,
+                                ),
+                              ],
+                            ),
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Text(
+                                  'Title 3',
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .displaySmall,
+                                ),
+                                Text(
+                                  'Caption Heading',
+                                  style: Theme.of(context).textTheme.titleLarge,
+                                ),
+                              ],
+                            ),
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Text(
+                                  'Title 4',
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .headlineMedium,
+                                ),
+                                Text(
+                                  'Caption',
+                                  style: Theme.of(context).textTheme.bodySmall,
+                                ),
+                              ],
+                            ),
+                          ]
+                          .map(
+                            (e) => Padding(
+                              padding: const EdgeInsets.all(12),
+                              child: e,
+                            ),
+                          )
+                          .toList(),
                 ),
               ),
             ),
