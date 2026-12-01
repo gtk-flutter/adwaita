@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart' show Color, MaterialColor;
+import 'package:material_ui/material_ui.dart' show Color, MaterialColor;
 
 // see https://developer.gnome.org/hig/reference/palette.html
 // and https://gitlab.gnome.org/GNOME/libadwaita/-/blob/main/src/stylesheet/_palette.scss
@@ -112,17 +112,17 @@ class AdwaitaColors {
   static Color darkButton = darkViewForeground.withAlpha(25);
 
   ///Border color
-  static Color border = dark5.withOpacity(0.18);
+  static Color border = dark5.withValues(alpha: 0.18);
 
   ///Button dark color
-  static Color darkBorder = dark5.withOpacity(0.75);
+  static Color darkBorder = dark5.withValues(alpha: 0.75);
 
   static MaterialColor _createMaterialColor(Color color) {
     final strengths = <double>[.05];
     final swatch = <int, Color>{};
-    final r = color.red;
-    final g = color.green;
-    final b = color.blue;
+    final r = (color.r * 255.0).round().clamp(0, 255);
+    final g = (color.g * 255.0).round().clamp(0, 255);
+    final b = (color.b * 255.0).round().clamp(0, 255);
 
     for (var i = 1; i < 10; i++) {
       strengths.add(0.1 * i);
@@ -136,7 +136,7 @@ class AdwaitaColors {
         1,
       );
     }
-    return MaterialColor(color.value, swatch);
+    return MaterialColor(color.toARGB32(), swatch);
   }
 
   /// Default accent swatch color
